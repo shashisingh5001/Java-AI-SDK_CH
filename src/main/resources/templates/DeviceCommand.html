@@ -1,0 +1,381 @@
+<!Doctype Html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Index Html</title>
+<link rel="stylesheet" type="text/css" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport"
+	content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="stylesheet" href="../../vendors/typicons/typicons.css">
+<link rel="stylesheet" href="../../vendors/css/vendor.bundle.base.css">
+<link rel="stylesheet" href="../../vendors/select2/select2.min.css">
+<link rel="stylesheet"
+	href="../../vendors/select2-bootstrap-theme/select2-bootstrap.min.css">
+<link rel="stylesheet" href="../../css/vertical-layout-light/style.css">
+<script type="text/javascript" src="./js1/jquery.js"></script>
+<script type="text/javascript" src="./js1/jquery.easyui.min.js"></script>
+<script type="text/javascript" src="./js1/jquery.form.js"></script>
+</head>
+<body>
+	<div class="container-scroller">
+		<nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+			<div class="navbar-brand-wrapper d-flex justify-content-center">
+				<div
+					class="navbar-brand-inner-wrapper d-flex justify-content-between align-items-center w-100">
+					<a class="navbar-brand brand-logo" href="/index"><img
+						src="../../images/logo-new.png" alt="logo" /></a>
+				</div>
+			</div>
+			<div
+				class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+				<ul class="navbar-nav mr-lg-2">
+					<li class="nav-item nav-profile dropdown"><a class="nav-link"
+						href="#" data-toggle="dropdown" id="profileDropdown"> <span
+							class="nav-profile-name">ACC PUSH DEMO</span>
+					</a></li>
+					<li class="nav-item nav-user-status dropdown"></li>
+				</ul>
+				<ul class="navbar-nav navbar-nav-right">
+					<li class="nav-item nav-date dropdown"><a
+						class="nav-link d-flex justify-content-center align-items-center"
+						href="javascript:;">
+							<h6 class="date mb-0">Ver: 1.0.1 2022-05-27</h6> <!--  <i class="typcn typcn-calendar"></i> -->
+					</a></li>
+
+				</ul>
+			</div>
+
+		</nav>
+	</div>
+	<div class="container-fluid page-body-wrapper">
+		<nav class="sidebar sidebar-offcanvas" id="sidebar"
+			style="margin-top: 72px;">
+			<ul class="nav">
+				<li class="nav-item"><a class="nav-link" href="/index">
+						Personnel</a></li>
+
+				<li class="nav-item"><a class="nav-link"
+					href="/showNewUserForm">Create User</a></li>
+				<li class="nav-item"><a class="nav-link" href="/getDevice">Devices</a></li>
+				<li class="nav-item"><a class="nav-link" href="/TimeZone">Time
+						Zone</a></li>
+				<li class="nav-item"><a class="nav-link" href="/AccessLevel">Access
+						Levels</a></li>
+				<li class="nav-item"><a class="nav-link" href="/deviceCmd">Device
+						commands</a></li>
+				<li class="nav-item"><a class="nav-link" href="/rtloglist">
+						RealTime Monitoring </a></li>
+			</ul>
+		</nav>
+		<!-------------------nav closed------------->
+
+		<div class="main-panel">
+			<div class="content-wrapper">
+				<div class="row" style="margin-top: 72px;">
+					<div class="col-12 grid-margin stretch-card">
+						<div class="card">
+							<div class="card-body">
+								<h4 class="card-title">Command Example</h4>
+								<div class="table-responsive">
+									<table class="table">
+										<thead>
+										</thead>
+										<tbody>
+											<tr>
+												<td colspan="1">Device <select class="form-control"
+													id="deviceId">
+														<option value="0">select option</option>
+														<option th:each="dev : ${devices}" th:value="${dev.id}"
+															th:text="${dev.deviceSn}"></option>
+														<!--  </select> --></td>
+											</tr>
+
+											<tr>
+												<td colspan="2">1. DATA CRUD <br /> <select
+													id="persoOpt"
+													onchange="personOpt(this[selectedIndex].value);"><option>Person
+															Operation</option>
+														<option value="0">Add/Update Personnel</option>
+														<option value="1">Delete Personnel</option>
+														<option value="2">Query All Personnel</option>
+														<option value="3">Count Personnel</option>
+
+												</select> <select id="timezone"
+													onchange="timezoneOpt(this[selectedIndex].value);"><option>Time
+															Segment Option</option>
+														<option value="0">Add/Update Time Zone</option>
+														<option value="1">Delete Time Zone</option>
+														<option value="2">Query Time Zone</option>
+														<option value="3">Count Time Zone</option>
+
+												</select> <select id="accesslevel"
+													onchange="levelOpt(this[selectedIndex].value);"><option>Access
+															level Option</option>
+														<option value="0">Add/Update Access Level</option>
+														<option value="1">Delete Access Level</option>
+
+												</select> <select id="transaction"
+													onchange="transactionOpt(this[selectedIndex].value);"><option>Transaction
+															Operation</option>
+														<option value="0">Add/Update Transaction</option>
+														<option value="1">Delete Transaction</option>
+														<option value="2">Query Transaction</option>
+														<option value="3">Count Transaction</option>
+
+												</select>
+												<td />
+											</tr>
+
+											<tr>
+												<td colspan="2">2.Configuration<br /> <input
+													id="wedserverIp" type="button"
+													value="Set webServerIp and Port" onclick="setServerPara();">
+													<input id="driverTime" type="button"
+													value="Set DoorDriverTime" onclick="setDoorDriverTime();">
+
+												</td>
+											</tr>
+
+											<tr>
+												<td colspan="2">3.Device Controll<br /> <input
+													type="button" value="Remote Control Door 1"
+													onclick="openFirstDoor();"> <input type="button"
+													value="Cancle All Alarm" onclick="cancleAlarm();" /> <input
+													type="button" value="Reboot" onclick="reboot();">
+												</td>
+											</tr>
+
+											<tr>
+												<td></td>
+												<td align="left"><font color="red" size="2">The
+														Command will be saved in a text file，and the character
+														“\t” must be replaced by key “Tab”</font></td>
+											<tr>
+												<td>
+													<div align="left" class="form_text">Command</div>
+												</td>
+												<td><textarea rows="" cols="" id="cmd_id"
+														class="form_textfield" style="height: 60px; width: 650px"></textarea>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+
+									<input type="submit" value="Send Command" class="button btn btn-primary mr-2"
+										onclick="javascript:submitCmd();"> <br /> <br />
+
+									<div class="text">Command And Returned Value</div>
+									<br>
+
+								</div>
+								<div class="table-responsive">
+									<table class="table" id="cmd_table" style="width: 80px">
+
+										<tr>
+											<th>Command ID</th>
+											<th style="width: 10%">Command Content</th>
+											<th>Returned Value</th>
+										</tr>
+
+										<tr th:each="cmdData : ${cmdList}">
+											<td th:text="${cmdData.id}"></td>
+											<td><textarea cols="40" rows="10" readonly="readonly"
+													th:text="${cmdData.cmd}">
+											
+											</textarea></td>
+											<td th:text="${cmdData.cmdRet}"></td>
+										</tr>
+									</table>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- tables -->
+
+	</div>
+	<footer class="footer">
+		<div class="card">
+			<div class="card-body">
+				<div
+					class="d-sm-flex justify-content-center justify-content-sm-between">
+					<span
+						class="text-muted text-center text-sm-left d-block d-sm-inline-block">Copyright
+						© 2022 <a href="https://www.zkteco.in/" class="text-muted"
+						target="_blank">ZKTeco Biometrics</a>. All rights reserved.
+					</span> <span
+						class="float-none float-sm-right d-block mt-1 mt-sm-0 text-center text-muted"><a
+						href="https://www.zkteco.in" class="text-muted" target="_blank"></a>
+						ZKTeco.in</span>
+				</div>
+			</div>
+		</div>
+	</footer>
+	<script src="../../vendors/js/vendor.bundle.base.js"></script>
+	<script src="../../js/off-canvas.js"></script>
+	<script src="../../js/hoverable-collapse.js"></script>
+	<script src="../../js/template.js"></script>
+	<script src="../../js/settings.js"></script>
+	<script src="../../js/todolist.js"></script>
+	<script src="../../vendors/typeahead.js/typeahead.bundle.min.js"></script>
+	<script src="../../vendors/select2/select2.min.js"></script>
+	<script src="../../js/file-upload.js"></script>
+	<script src="../../js/typeahead.js"></script>
+	<script src="../../js/select2.js"></script>
+</body>
+<script type="text/javascript">
+	function submitCmd() {
+		
+		var sn = $("#deviceId option:selected").text();
+		var devId = $("#deviceId").val();
+		var cmd = $("#cmd_id").val();
+		cmd = ltrim(cmd);
+		
+		if (sn == null || cmd == '') {
+			alert("You must select the device and input the commands first.")
+			
+		} else {
+			$.post("/saveCmd", {
+				"cmdType" : "userDefined",
+				"sn" : sn,
+				"devId" : devId,
+				"originalCmd" : cmd
+			}, function(data) {
+				if (data.length > 0) {
+
+				}
+				location.reload();
+			}, "json");
+
+		}
+
+	}
+
+	function ltrim(str){ //delete space on the left
+	　　     return str.replace(/(^\s*)/g,"");  
+	　　 }
+	
+	function openFirstDoor() {
+		$("#cmd_id").val("CONTROL DEVICE 01010105");//open door for five seconds
+	}
+
+	/**
+	 *cancle alarm operation
+	 */
+	function cancleAlarm() {
+		$("#cmd_id").val("CONTROL DEVICE 02000000");
+	}
+
+	/**
+	 *	set device's sebserverIP and its port
+	 */
+	function setServerPara() {
+		if ($("#webserverIp").val() == "Set WebServerIP And Port") {
+			$("#cmd_id")
+					.val(
+							"SET OPTIONS WebServerIP=192.168.216.24,WebServerPort=8080");
+			$("#webserverIp").val("Get WebServerIP And Port");
+		} else {
+			$("#cmd_id").val("GET OPTIONS WebServerIP,WebServerPort");
+			$("#webserverIp").val("Set WebServerIP And Port");
+		}
+	}
+
+	/**
+	 *	set door driver time
+	 */
+	function setDoorDriverTime() {
+		if ($("#driverTime").val() == "Set DoorDriverTime") {
+			$("#cmd_id").val("SET OPTIONS Door1Drivertime=5");
+			$("#driverTime").val("Get DoorDriverTime");
+		} else {
+			$("#cmd_id").val("GET OPTIONS Door1Drivertime");
+			$("#driverTime").val("Set DoorDriverTime");
+		}
+	}
+
+	/*
+		device reboot
+	 */
+	function reboot() {
+		$("#cmd_id").val("CONTROL DEVICE 03000000");
+	}
+
+	/**
+	 *person CRUD Option
+	 */
+	//DATA UPDATE DevParameters ID=14	Name=IsSupportReaderEncrypt	Value=1
+	function personOpt(value) {
+		if (value == "0") {
+			$("#cmd_id")
+					.val(
+							"DATA UPDATE user CardNo=20002	Pin=1000	Password=	StartTime=0	EndTime=0	Name=Keith	SuperAuthorize=0	Disable=0");
+		} else if (value == "1") {
+			$("#cmd_id").val("DATA DELETE user Pin=1000");
+		} else if (value == "2") {
+			$("#cmd_id").val("DATA QUERY tablename=user,fielddesc=*,filter =*");
+		} else if (value == "3") {
+			$("#cmd_id").val("DATA COUNT user");
+		} else {
+			$("#cmd_id").val("");
+		}
+	}
+
+	/**                                                                                      
+	 *time  segment CRUD Option
+	 */
+	function timezoneOpt(value) {
+	
+		if (value == "0") {
+			$("#cmd_id").val("DATA UPDATE timezone TimezoneId=1	SunTime1=2359	SunTime2=0	SunTime3=0	MonTime1=2359	MonTime2=0	MonTime3=0	TueTime1=2359	TueTime2=0	TueTime3=0	WedTime1=2359	WedTime2=0	WedTime3=0	ThuTime1=2359	ThuTime2=0	ThuTime3=0	FriTime1=2359	FriTime2=0	FriTime3=0	SatTime1=2359	SatTime2=0	SatTime3=0	Hol1Time1=0	Hol1Time2=0	Hol1Time3=0	Hol2Time1=0	Hol2Time2=0	Hol2Time3=0	Hol3Time1=0	Hol3Time2=0	Hol3Time3=0");
+		} else if (value == "1") {
+			$("#cmd_id").val("DATA DELETE timezone TimezoneId=3");
+		} else if (value == "2") {
+			$("#cmd_id").val(
+					"DATA QUERY tablename=timezone,fielddesc=*,filter =*");
+		} else if (value == "3") {
+			$("#cmd_id").val("DATA COUNT timezone");
+		} else {
+			$("#cmd_id").val("");
+		}
+	}
+
+	/**
+	 *access level CRUD Option
+	 */
+	function levelOpt(value) {
+		if (value == "0") {
+			$("#cmd_id")
+					.val(
+							"DATA UPDATE userauthorize Pin=1000	AuthorizeTimezoneId=1	AuthorizeDoorId=1");
+		} else if (value == "1") {
+			$("#cmd_id").val(
+					"DATA DELETE userauthorize Pin=1000	AuthorizeDoorId=1");
+		} else {
+			$("#cmd_id").val("");
+		}
+	}
+
+	/**
+	 *transaction query Option
+	 */
+	function transactionOpt(value) {
+		if (value == "0") {
+			$("#cmd_id").val("");
+			alert("Note : event record can not be added or updated manually !");
+		} else if (value == "1") {
+			$("#cmd_id").val("DATA DELETE transaction *");
+		} else if (value == "2") {
+			$("#cmd_id").val(
+					"DATA QUERY tablename=transaction,fielddesc=*,filter =*");
+		} else if (value == "3") {
+			$("#cmd_id").val("DATA COUNT transaction");
+		} else {
+			$("#cmd_id").val("");
+		}
+	}
+</script>
+</html>

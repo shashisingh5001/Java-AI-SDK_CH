@@ -1,0 +1,23 @@
+@charset "ISO-8859-1";
+
+    .divTable
+    {
+       display:  table;
+        border-spacing:5px;/*cellspacing:poor IE support for  this*/
+       /* border-collapse:separate;*/
+    }
+
+    .divRow
+    {
+       display:table-row;
+       width: 140px;
+    }
+
+    .divCell
+    {
+       float:left;/*fix for  buggy browsers*/
+       display:table-column;
+       width: 120px;
+       font-size: 12px;
+       text-align: center;
+    }

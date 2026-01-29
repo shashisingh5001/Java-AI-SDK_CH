@@ -1,0 +1,164 @@
+<!Doctype Html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Index Html</title>
+<link rel="stylesheet" type="text/css" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport"
+	content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<!-- base:css -->
+<link rel="stylesheet" href="../../vendors/typicons/typicons.css">
+<!-- mandatory -->
+<link rel="stylesheet" href="../../css/vertical-layout-light/style.css">
+<!-- mandatory -->
+</head>
+<body>
+	<div class="container-scroller">
+		<nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+			<div class="navbar-brand-wrapper d-flex justify-content-center">
+				<div
+					class="navbar-brand-inner-wrapper d-flex justify-content-between align-items-center w-100">
+					<a class="navbar-brand brand-logo" href="/index"><img
+						src="../../images/logo-new.png" alt="logo" /></a>
+				</div>
+			</div>
+			<div
+				class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+				<ul class="navbar-nav mr-lg-2">
+					<li class="nav-item nav-profile dropdown"><a class="nav-link"
+						href="#" data-toggle="dropdown" id="profileDropdown"> <span
+							class="nav-profile-name">ACC PUSH DEMO</span>
+					</a></li>
+					<li class="nav-item nav-user-status dropdown"></li>
+				</ul>
+				<ul class="navbar-nav navbar-nav-right">
+					<li class="nav-item nav-date dropdown"><a
+						class="nav-link d-flex justify-content-center align-items-center"
+						href="javascript:;">
+							<h6 class="date mb-0">Ver: 1.0.1 2022-05-27</h6>
+					</a></li>
+				</ul>
+			</div>
+		</nav>
+	</div>
+	<div class="container-fluid page-body-wrapper">
+		<nav class="sidebar sidebar-offcanvas" id="sidebar"
+			style="margin-top: 72px;">
+			<ul class="nav">
+				<li class="nav-item"><a class="nav-link" href="/index">
+						Personnel</a></li>
+
+				<li class="nav-item"><a class="nav-link"
+					href="/showNewUserForm">Create User</a></li>
+				<li class="nav-item"><a class="nav-link" href="/getDevice">Devices</a></li>
+				<li class="nav-item"><a class="nav-link" href="/TimeZone">Time
+						Zone</a></li>
+				<li class="nav-item"><a class="nav-link" href="/AccessLevel">Access
+						Levels</a></li>
+				<li class="nav-item"><a class="nav-link" href="/deviceCmd">Device
+						commands</a></li>
+				<li class="nav-item"><a class="nav-link" href="/rtloglist">
+						RealTime Monitoring </a></li>
+			</ul>
+		</nav>
+		<!-------------------nav closed------------->
+
+		<div class="col-md-6 grid-margin stretch-card">
+			<div class="card"
+				style="margin-top: 72px; margin-bottom: auto; margin-left: 10px">
+				<div class="card-body">
+					<h4 class="card-title">Create User</h4>
+					<p class="card-description" style="color: green">Save</p>
+					<form name=myform th:action="@{/saveUser}" th:object="${user}"
+						method="POST" class="forms-sample">
+						<div class="form-group row">
+							<label for="exampleInputUsername2"
+								class="col-sm-3 col-form-label">UserID</label>
+							<div class="col-sm-9">
+								<input type="text" th:field="*{pin}" class="form-control"
+									id="exampleInputUsername2" placeholder="UserID" required="true">
+							</div>
+						</div>
+						<div class="form-group row">
+							<label for="exampleInputUsername2"
+								class="col-sm-3 col-form-label">Name</label>
+							<div class="col-sm-9">
+								<input type="text" th:field="*{name}" class="form-control"
+									id="exampleInputUsername2" placeholder="Name" required="true">
+							</div>
+						</div>
+						<div class="form-group row">
+							<label for="exampleInputEmail2" class="col-sm-3 col-form-label">Card
+								Number</label>
+							<div class="col-sm-9">
+								<input type="text" th:field="*{card}" class="form-control"
+									id="exampleInputEmail2" placeholder="Card Number"
+									required="true">
+							</div>
+						</div>
+
+						<div class="form-group row">
+							<label for="exampleInputPassword2"
+								class="col-sm-3 col-form-label">Password</label>
+							<div class="col-sm-9">
+								<input type="password" th:field="*{password}"
+									class="form-control" id="exampleInputPassword2"
+									placeholder="Password" minlength="6" required="true">
+							</div>
+						</div>
+						<div class="form-group row">
+							<label for="exampleInputMobile" class="col-sm-3 col-form-label">Start
+								Time</label>
+							<div class="col-sm-9">
+								<input type="text" th:field="*{starttime}" class="form-control"
+									id="starttime" placeholder="Start Time" required="true">
+							</div>
+						</div>
+						<div class="form-group row">
+							<label for="exampleInputMobile" class="col-sm-3 col-form-label">End
+								Time</label>
+							<div class="col-sm-9">
+								<input type="text" th:field="*{endtime}" class="form-control"
+									id="endtime" placeholder="End Time" required="true">
+							</div>
+						</div>
+						<div class="form-group row">
+							<label for="exampleInputMobile" class="col-sm-3 col-form-label">Photo</label>
+							<div class="col-sm-9">
+								<input type="file" th:field="*{photo}" class="form-control"
+									id="exampleInputMobile" placeholder="Photo">
+							</div>
+						</div>
+						<button type="submit" class="btn btn-primary mr-2">Submit</button>
+						<button class="btn btn-light" id="btn">Cancel</button>
+					</form>
+					<a th:href="@{/index}"> Back to User List</a>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- tables -->
+
+	<footer class="footer">
+		<div class="card">
+			<div class="card-body">
+				<div
+					class="d-sm-flex justify-content-center justify-content-sm-between">
+					<span
+						class="text-muted text-center text-sm-left d-block d-sm-inline-block">Copyright
+						© 2022 <a href="https://www.zkteco.in/" class="text-muted"
+						target="_blank">ZKTeco India</a>. All rights reserved.
+					</span> <span
+						class="float-none float-sm-right d-block mt-1 mt-sm-0 text-center text-muted"><a
+						href="https://www.zkteco.in/" class="text-muted" target="_blank"></a>
+						ZKTeco.in</span>
+				</div>
+			</div>
+		</div>
+	</footer>
+	<script src="../../vendors/js/vendor.bundle.base.js"></script>
+	<script src="../../js/template.js"></script>
+	<!-- Required -->
+</body>
+</html>

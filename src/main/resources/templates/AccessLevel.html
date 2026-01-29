@@ -1,0 +1,280 @@
+<!Doctype Html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Index Html</title>
+<!-- <link rel="stylesheet" type="text/css" href="styles.css">  -->
+<meta charset="utf-8">
+<meta name="viewport"
+	content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<!-- base:css -->
+<link rel="stylesheet" href="../../vendors/typicons/typicons.css">
+<link rel="stylesheet" href="../../css/vertical-layout-light/style.css">
+
+<link rel="stylesheet" href="../../vendors/css/vendor.bundle.base.css">
+<link rel="stylesheet" href="../../vendors/select2/select2.min.css">
+<link rel="stylesheet"
+	href="../../vendors/select2-bootstrap-theme/select2-bootstrap.min.css">
+<!-- didnt got -->
+<link rel="stylesheet" href="../../css/select2.css">
+<script type="text/javascript" src="./js1/jquery.js"></script>
+<script type="text/javascript" src="./js1/jquery.easyui.min.js"></script>
+<script type="text/javascript" src="./js/select.js"></script>
+<!-- didnt got -->
+
+</head>
+<body>
+	<div class="container-scroller">
+		<nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+			<div class="navbar-brand-wrapper d-flex justify-content-center">
+				<div
+					class="navbar-brand-inner-wrapper d-flex justify-content-between align-items-center w-100">
+					<a class="navbar-brand brand-logo" href="/index"><img
+						src="../../images/logo-new.png" alt="logo" /></a>
+				</div>
+			</div>
+			<div
+				class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+				<ul class="navbar-nav mr-lg-2">
+					<li class="nav-item nav-profile dropdown"><a class="nav-link"
+						href="#" data-toggle="dropdown" id="profileDropdown"> <span
+							class="nav-profile-name">ACC PUSH DEMO </span>
+					</a></li>
+					<li class="nav-item nav-user-status dropdown"></li>
+				</ul>
+				<ul class="navbar-nav navbar-nav-right">
+					<li class="nav-item nav-date dropdown"><a
+						class="nav-link d-flex justify-content-center align-items-center"
+						href="javascript:;">
+							<h6 class="date mb-0">Ver: 1.0.1 2022-05-27</h6> <!--  <i class="typcn typcn-calendar"></i> -->
+					</a></li>
+
+				</ul>
+			</div>
+	</div>
+	</nav>
+
+	<div class="container-fluid page-body-wrapper">
+		<nav class="sidebar sidebar-offcanvas" id="sidebar"
+			style="margin-top: 72px;">
+			<ul class="nav">
+				<li class="nav-item"><a class="nav-link" href="/index">
+						Personnel</a></li>
+
+				<li class="nav-item"><a class="nav-link" href="/showNewUserForm">Create
+						User</a></li>
+				<li class="nav-item"><a class="nav-link"
+					href="/showNewUserForm">Devices</a></li>
+				<li class="nav-item"><a class="nav-link" href="/TimeZone">Time
+						Zone</a></li>
+				<li class="nav-item"><a class="nav-link" href="/AccessLevel">Access
+						Levels</a></li>
+				<li class="nav-item"><a class="nav-link" href="/deviceCmd">Device
+						commands</a></li>
+				<li class="nav-item"><a class="nav-link" href="/rtloglist">
+						RealTime Monitoring </a></li>
+			</ul>
+		</nav>
+		<!-------------------nav closed------------->
+
+		<div class="main-panel">
+			<div class="content-wrapper">
+				<div class="row" style="margin-top: 72px;">
+					<div class="col-md-6 grid-margin stretch-card">
+						<div class="card">
+							<div class="card-body">
+								<h4 class="card-title">Access Level</h4>
+
+								<table>
+									<tr>
+										<td>Code：</td>
+										<td><input style="width: 150px" id="code_group"></td>
+									</tr>
+									<tr>
+										<td>Access Level Name:</td>
+										<td><input style="width: 150px" id="desc_group"></td>
+									</tr>
+									<tr>
+										<td>Time Zone:</td>
+										<td><select style="width: 150px" id="time">
+												<option value="0">select option</option>
+												<option th:each="time : ${realTime}"
+													th:value="${time.timeSegid}" th:text="${time.timeZone}"></option>
+										</select></td>
+									</tr>
+
+									<td>Door:</td>
+
+									<p th:utext="${doors}"></p>
+
+								</table>
+								<br /> <input type="submit" value="Submit" class="button btn btn-primary mr-2"
+									 onclick="submitGroup()">
+
+							</div>
+						</div>
+					</div>
+					<!-- Form 2 -->
+					<div class="col-md-6 grid-margin stretch-card">
+						<div class="card">
+							<div class="card-body">
+								<h4 class="card-title">Personnel Access Level Settings</h4>
+
+								<table>
+									<tr>
+										<td>Access Level：</td>
+										<td>
+											<!-- 	<select style="width:100px;text-align:center" id="group_option" onchange="javascript:getBaseData()"></select> -->
+											<select class="form-control" id="group_option1">
+												<option value="0">select option</option>
+												<option th:each="level : ${accessList}"
+													th:value="${level.id}" th:text="${level.code}"></option>
+										</select>
+										</td>
+									</tr>
+									<tr>
+										<td>Select Personnel:</td>
+										<td>
+											<fieldset id="emp"
+												style="width: 300px; margin: 0px; padding: 0px">
+												<table width="100%">
+													<tr align="center" style="" bgcolor="green" height="30px">
+														<th>Check To Add</th>
+													</tr>
+													<tr>
+
+														<td><select class="form-control  select2" id="person"
+															multiple="multiple">
+																<option value="0">select option</option>
+																<option th:each="user : ${userlist}"
+																	th:value="${user.id}" th:text="${user.name}"></option>
+														</select></td>
+													</tr>
+												</table>
+											</fieldset>
+										</td>
+									</tr>
+								</table>
+								<br /> <input type="submit" value="Submit" class="button btn btn-primary mr-2" 
+									 onclick="submitAuth()">
+
+							</div>
+						</div>
+					</div>
+					<!-- tables -->
+
+					<div class="col-lg-12 grid-margin stretch-card">
+						<div class="card">
+							<div class="card-body">
+								<h4 class="card-title">Access Level List</h4>
+								<div class="table-responsive">
+									<table class="table table-striped">
+										<thead>
+											<tr>
+												<th style="text-align: center;">Code</th>
+												<th style="text-align: center;">Description</th>
+												<th style="text-align: center;">Time Slot</th>
+											</tr>
+										</thead>
+										<tbody>
+
+											<tr th:each="acclist : ${accessList}">
+												<td th:text="${acclist.code}" style="text-align: center;"></td>
+												<td th:text="${acclist.accesslevel}" style="text-align: center;"></td>
+												<td th:text="${acclist.timeSegid}" style="text-align: center;"></td>
+
+											</tr>
+										</tbody>
+									</table>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+				<footer class="footer">
+					<div class="card">
+						<div class="card-body">
+							<div
+								class="d-sm-flex justify-content-center justify-content-sm-between">
+								<span
+									class="text-muted text-center text-sm-left d-block d-sm-inline-block">Copyright
+									© 2022 <a href="https://www.zkteco.in/" class="text-muted"
+									target="_blank">ZKTeco Biometrics</a>. All rights reserved.
+								</span> <span
+									class="float-none float-sm-right d-block mt-1 mt-sm-0 text-center text-muted"><a
+									href="https://www.bootstrapdash.com/" class="text-muted"
+									target="_blank"></a> ZKTeco.in</span>
+							</div>
+						</div>
+					</div>
+				</footer>
+</body>
+
+<!-- base:js -->
+<script src="../../vendors/js/vendor.bundle.base.js"></script>
+<script src="../../js/off-canvas.js"></script>
+<script src="../../js/hoverable-collapse.js"></script>
+<script src="../../js/template.js"></script>
+<script src="../../js/settings.js"></script>
+<script src="../../js/todolist.js"></script>
+<script src="../../vendors/typeahead.js/typeahead.bundle.min.js"></script>
+<script src="../../vendors/select2/select2.min.js"></script>
+<script src="../../js/file-upload.js"></script>
+<script src="../../js/typeahead.js"></script>
+<script src="../../js/select2.js"></script>
+<script type="text/javascript">
+	$(document).ready(function() {
+		refreshGroup();
+
+	});
+
+	$("#person").select2();
+
+	function submitAuth() {
+		var accessLevelDO = $("#group_option1").val();
+		var userDO = $("#person").val();
+
+		$.post("/accessLevelPer", {
+			"accessLevelDO" : accessLevelDO,
+			"userDO" : userDO
+		}, "json");
+		location.reload();
+	}
+
+	function submitGroup() {
+
+		var doors = {};
+		doors.sn = [];
+
+		$("input:checkbox").each(function() {
+			var $this = $(this);
+
+			if ($this.is(":checked")) {
+				doors.sn.push($this.attr("id"));
+			}
+		});
+
+		var code = $('#code_group').val();
+		var accesslevel = $('#desc_group').val();
+		var tiomeZone = $('#time').val();
+
+		$.post("/saveAccessLevel", {
+			"code" : code,
+			"accesslevel" : accesslevel,
+			"timeSegid" : tiomeZone,
+			"doorId" : doors.sn
+		}, function(data) {
+			if (data != '' && data.ret == 'ok') {
+
+				$.messager.alert('Result', 'Success');
+			} else {
+				$.messager.alert('Result', 'failed，please check the input',
+						'error');
+			}
+
+		}, "json");
+		location.reload();
+	}
+</script>
+</html>

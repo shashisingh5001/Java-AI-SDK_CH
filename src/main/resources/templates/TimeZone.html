@@ -1,0 +1,790 @@
+
+<!Doctype Html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Index Html</title>
+<meta charset="utf-8">
+<meta name="viewport"
+	content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<!-- base:css -->
+<link rel="stylesheet" href="../../vendors/typicons/typicons.css">
+<link rel="stylesheet" href="../../css/vertical-layout-light/style.css">
+<link rel="stylesheet" href="../../css/timepicker.css">
+<link rel="stylesheet" href="../../css/style1.css">
+<link rel="shortcut icon" href="../../images/favicon.png" />
+</head>
+<body>
+	<div class="container-scroller">
+		<nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+			<div class="navbar-brand-wrapper d-flex justify-content-center">
+				<div
+					class="navbar-brand-inner-wrapper d-flex justify-content-between align-items-center w-100">
+					<a class="navbar-brand brand-logo" href="/index"><img
+						src="../../images/logo-new.png" alt="logo" /></a>
+				</div>
+			</div>
+			<div
+				class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+				<ul class="navbar-nav mr-lg-2">
+					<li class="nav-item nav-profile dropdown"><a class="nav-link"
+						href="#" data-toggle="dropdown" id="profileDropdown"> <!--  <img src="../../images/faces/face5.jpg" alt="profile"/>-->
+							<span class="nav-profile-name">ACC PUSH DEMO</span>
+					</a></li>
+					<li class="nav-item nav-user-status dropdown"></li>
+				</ul>
+				<ul class="navbar-nav navbar-nav-right">
+					<li class="nav-item nav-date dropdown"><a
+						class="nav-link d-flex justify-content-center align-items-center"
+						href="javascript:;">
+							<h6 class="date mb-0">Ver: 1.0.1 2022-05-27</h6>
+					</a></li>
+				</ul>
+
+			</div>
+		</nav>
+	</div>
+	<div class="container-fluid page-body-wrapper">
+		<nav class="sidebar sidebar-offcanvas" id="sidebar"
+			style="margin-top: 72px;">
+			<ul class="nav">
+				<li class="nav-item"><a class="nav-link" href="/index">
+						Personnel</a></li>
+
+				<li class="nav-item"><a class="nav-link"
+					href="/showNewUserForm">Create User</a></li>
+				<li class="nav-item"><a class="nav-link" href="/getDevice">Devices</a></li>
+				<li class="nav-item"><a class="nav-link" href="/TimeZone">Time
+						Zone</a></li>
+				<li class="nav-item"><a class="nav-link" href="/AccessLevel">Access
+						Levels</a></li>
+				<li class="nav-item"><a class="nav-link" href="/deviceCmd">Device
+						commands</a></li>
+				<li class="nav-item"><a class="nav-link" href="/rtloglist">
+						RealTime Monitoring </a></li>
+			</ul>
+		</nav>
+		<!-------------------nav closed------------->
+
+		<div class="main-panel">
+			<div class="content-wrapper">
+				<div class="row" style="margin-top: 72px;">
+					<div class="col-md-6 grid-margin stretch-card">
+						<div class="card">
+							<div class="card-body">
+								<h4 class="card-title">Time Zone Setting</h4>
+								<!--  <p class="card-description">
+                    Edit
+                  </p>-->
+								<form class="forms-sample">
+									<div class="form-group">
+										<label for="exampleInputUsername1">Time Zone Name</label> <select
+											style="width: 150px" id="time">
+											<option value="24hours">24hours</option>
+										</select>
+
+									</div>
+
+								</form>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-lg-12 grid-margin stretch-card">
+						<div class="card">
+							<div class="card-body">
+								<!--   <h4 class="card-title"></h4> -->
+								<p class="card-description">
+									<code>Description</code>
+								</p>
+
+								<div class="table-responsive">
+
+									<div class="divRow">
+
+										<div class="divCell">
+											<input type="text" id="description" />
+										</div>
+									</div>
+									<br>
+
+									<!--  <form id="form1"> -->
+									<div class="divTable">
+										<div class="headRow">
+											<div class="divCell" align="center">WeekDays</div>
+											<div class="divCell" align="center">Time Segment 1
+												start</div>
+											<div class="divCell" align="center">Time Segment 1 End</div>
+											<div class="divCell" align="center">Time Segment 2
+												start</div>
+											<div class="divCell" align="center">Time Segment 2 end</div>
+											<div class="divCell" align="center">Time Segment 3
+												start</div>
+											<div class="divCell" align="center">Time Segment 3 End</div>
+
+										</div>
+										<div class="divRow">
+											<div class="divCell">Monday</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="mon_start_1"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="mon_end_1"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="mon_start_2"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="mon_end_2"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="mon_start_3"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="mon_end_3"
+													value="00:00" />
+											</div>
+										</div>
+										<div class="divRow">
+											<div class="divCell">Tuesday</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="tue_start_1"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="tue_end_1"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="tue_start_2"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="tue_end_2"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="tue_start_3"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="tue_end_3"
+													value="00:00" />
+											</div>
+										</div>
+										<div class="divRow">
+											<div class="divCell">Wednesday</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="wed_start_1"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="wed_end_1"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="wed_start_2"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="wed_end_2"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="wed_start_3"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="wed_end_3"
+													value="00:00" />
+											</div>
+										</div>
+										<div class="divRow">
+											<div class="divCell">Thursday</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="thu_start_1"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="thu_end_1"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="thu_start_2"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="thu_end_2"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="thu_start_3"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="thu_end_3"
+													value="00:00" />
+											</div>
+										</div>
+										<div class="divRow">
+											<div class="divCell">Friday</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="fri_start_1"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="fri_end_1"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="fri_start_2"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="fri_end_2"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="fri_start_3"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="fri_end_3"
+													value="00:00" />
+											</div>
+										</div>
+										<div class="divRow">
+											<div class="divCell">Saturday</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="sat_start_1"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="sat_end_1"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="sat_start_2"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="sat_end_2"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="sat_start_3"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="sat_end_3"
+													value="00:00" />
+											</div>
+										</div>
+										<div class="divRow">
+											<div class="divCell">Sunday</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="sun_start_1"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="sun_end_1"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="sun_start_2"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="sun_end_2"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="sun_start_3"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="sun_end_3"
+													value="00:00" />
+											</div>
+										</div>
+										<div class="divRow">
+											<div class="divCell">holiday Type 1</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="hol1_start_1"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="hol1_end_1"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="hol1_start_2"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="hol1_end_2"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="hol1_start_3"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="hol1_end_3"
+													value="00:00" />
+											</div>
+										</div>
+										<div class="divRow">
+											<div class="divCell">holiday Type 2</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="hol2_start_1"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="hol2_end_1"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="hol2_start_2"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="hol2_end_2"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="hol2_start_3"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="hol2_end_3"
+													value="00:00" />
+											</div>
+										</div>
+										<div class="divRow">
+											<div class="divCell">holiday Type 3</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="hol3_start_1"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="hol3_end_1"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="hol3_start_2"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="hol3_end_2"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="hol3_start_3"
+													value="00:00" />
+											</div>
+											<div class="divCell">
+												<input class='timepick' type="text" id="hol3_end_3"
+													value="00:00" />
+											</div>
+										</div>
+
+									</div>
+									<!--  </form> -->
+									<br> <input type="submit" value="Submit" class="button btn btn-primary mr-2" 
+										 onclick="submitTime()">
+
+								</div>
+
+							</div>
+						</div>
+					</div>
+				</div>
+				<footer class="footer">
+					<div class="card">
+						<div class="card-body">
+							<div
+								class="d-sm-flex justify-content-center justify-content-sm-between">
+								<span
+									class="text-muted text-center text-sm-left d-block d-sm-inline-block">Copyright
+									© 2022 <a href="https://www.zkteco.in/" class="text-muted"
+									target="_blank">ZKTeco Biometrics</a>. All rights reserved.
+								</span> <span
+									class="float-none float-sm-right d-block mt-1 mt-sm-0 text-center text-muted"><a
+									href="https://www.zkteco.in/" class="text-muted"
+									target="_blank"></a> ZKTeco.in</span>
+							</div>
+						</div>
+					</div>
+				</footer>
+				<!-- container-scroller -->
+				<!-- base:js -->
+				<script src="../../vendors/js/vendor.bundle.base.js"></script>
+				<script src="../../js/template.js"></script>
+				<script src="../../js/off-canvas.js"></script>
+				<script src="../../js/hoverable-collapse.js"></script>
+				<script src="../../js/settings.js"></script>
+				<script src="../../js/todolist.js"></script>
+				<script src="../../vendors/typeahead.js/typeahead.bundle.min.js"></script>
+				<script src="../../vendors/select2/select2.min.js"></script>
+				<script src="../../js/file-upload.js"></script>
+				<script src="../../js/typeahead.js"></script>
+				<script src="../../js/timepicker.js"></script>
+				<script src="../../js/select2.js"></script>
+
+				<script type="text/javascript">
+					$(document).ready(function() {
+						$('#mon_start_1').timepicker();
+					});
+
+					$(document).ready(function() {
+						$('#mon_end_1').timepicker();
+					});
+					$(document).ready(function() {
+						$('#mon_start_2').timepicker();
+					});
+					$(document).ready(function() {
+						$('#mon_end_2').timepicker();
+					});
+
+					$(document).ready(function() {
+						$('#mon_start_3').timepicker();
+					});
+					$(document).ready(function() {
+						$('#mon_end_3').timepicker();
+					});
+					$(document).ready(function() {
+						$('#tue_start_1').timepicker();
+					});
+					$(document).ready(function() {
+						$('#tue_end_1').timepicker();
+					});
+					$(document).ready(function() {
+						$('#tue_start_2').timepicker();
+					});
+					$(document).ready(function() {
+						$('#tue_end_2').timepicker();
+					});
+					$(document).ready(function() {
+						$('#tue_start_3').timepicker();
+					});
+					$(document).ready(function() {
+						$('#tue_end_3').timepicker();
+					});
+					$(document).ready(function() {
+						$('#wed_start_1').timepicker();
+					});
+					$(document).ready(function() {
+						$('#wed_end_1').timepicker();
+					});
+					$(document).ready(function() {
+						$('#wed_start_2').timepicker();
+					});
+					$(document).ready(function() {
+						$('#wed_end_2').timepicker();
+					});
+					$(document).ready(function() {
+						$('#wed_start_3').timepicker();
+					});
+					$(document).ready(function() {
+						$('#wed_end_3').timepicker();
+					});
+					$(document).ready(function() {
+						$('#thu_start_1').timepicker();
+					});
+					$(document).ready(function() {
+						$('#thu_end_1').timepicker();
+					});
+
+					$(document).ready(function() {
+						$('#thu_start_2').timepicker();
+					});
+					$(document).ready(function() {
+						$('#thu_end_2').timepicker();
+					});
+					$(document).ready(function() {
+						$('#thu_start_3').timepicker();
+					});
+					$(document).ready(function() {
+						$('#thu_end_3').timepicker();
+					});
+					$(document).ready(function() {
+						$('#fri_start_1').timepicker();
+					});
+					$(document).ready(function() {
+						$('#fri_end_1').timepicker();
+					});
+					$(document).ready(function() {
+						$('#fri_start_2').timepicker();
+					});
+
+					$(document).ready(function() {
+						$('#fri_end_2').timepicker();
+					});
+					$(document).ready(function() {
+						$('#fri_start_3').timepicker();
+					});
+					$(document).ready(function() {
+						$('#fri_end_3').timepicker();
+					});
+					$(document).ready(function() {
+						$('#sat_start_1').timepicker();
+					});
+					$(document).ready(function() {
+						$('#sat_end_1').timepicker();
+					});
+					$(document).ready(function() {
+						$('#sat_start_2').timepicker();
+					});
+					$(document).ready(function() {
+						$('#sat_end_2').timepicker();
+					});
+					$(document).ready(function() {
+						$('#sat_start_3').timepicker();
+					});
+					$(document).ready(function() {
+						$('#sat_end_3').timepicker();
+					});
+
+					$(document).ready(function() {
+						$('#sun_start_1').timepicker();
+					});
+					$(document).ready(function() {
+						$('#sun_end_1').timepicker();
+					});
+					$(document).ready(function() {
+						$('#sun_start_2').timepicker();
+					});
+					$(document).ready(function() {
+						$('#sun_end_2').timepicker();
+					});
+					$(document).ready(function() {
+						$('#sun_start_3').timepicker();
+					});
+					$(document).ready(function() {
+						$('#sun_end_3').timepicker();
+					});
+					$(document).ready(function() {
+						$('#hol1_start_1').timepicker();
+					});
+					$(document).ready(function() {
+						$('#hol1_end_1').timepicker();
+					});
+					$(document).ready(function() {
+						$('#hol1_start_2').timepicker();
+					});
+					$(document).ready(function() {
+						$('#hol1_end_2').timepicker();
+					});
+					$(document).ready(function() {
+						$('#hol1_start_3').timepicker();
+					});
+					$(document).ready(function() {
+						$('#hol1_end_3').timepicker();
+					});
+					$(document).ready(function() {
+						$('#hol2_start_1').timepicker();
+					});
+					$(document).ready(function() {
+						$('#hol2_end_1').timepicker();
+					});
+					$(document).ready(function() {
+						$('#hol2_start_2').timepicker();
+					});
+					$(document).ready(function() {
+						$('#hol2_end_2').timepicker();
+					});
+					$(document).ready(function() {
+						$('#hol2_start_3').timepicker();
+					});
+					$(document).ready(function() {
+						$('#hol2_end_3').timepicker();
+					});
+					$(document).ready(function() {
+						$('#hol3_start_1').timepicker();
+					});
+					$(document).ready(function() {
+						$('#hol3_end_1').timepicker();
+					});
+					$(document).ready(function() {
+						$('#hol3_start_2').timepicker();
+					});
+					$(document).ready(function() {
+						$('#hol3_end_2').timepicker();
+					});
+					$(document).ready(function() {
+						$('#hol3_start_3').timepicker();
+					});
+					$(document).ready(function() {
+						$('#hol3_end_3').timepicker();
+					});
+
+					//---------------------to save time--------------
+					function submitTime() {
+						var time = $("#time").val();
+						var description = $("#description").val();
+						var mon_start_1 = $("#mon_start_1").val();
+						var mon_end_1 = $("#mon_end_1").val();
+						var mon_start_2 = $("#mon_start_2").val();
+						var mon_end_2 = $("#mon_end_2").val();
+						var mon_start_3 = $("#mon_start_3").val();
+						var mon_end_3 = $("#mon_end_3").val();
+
+						var tue_start_1 = $("#tue_start_1").val();
+						var tue_end_1 = $("#tue_end_1").val();
+						var tue_start_2 = $("#tue_start_2").val();
+						var tue_end_2 = $("#tue_end_2").val();
+						var tue_start_3 = $("#tue_start_3").val();
+						var tue_end_3 = $("#tue_end_3").val();
+
+						var wed_start_1 = $("#wed_start_1").val();
+						var wed_end_1 = $("#wed_end_1").val();
+						var wed_start_2 = $("#wed_start_2").val();
+						var wed_end_2 = $("#wed_end_2").val();
+						var wed_start_3 = $("#wed_start_3").val();
+
+						var wed_end_3 = $("#wed_end_3").val();
+						var thu_start_1 = $("#thu_start_1").val();
+						var thu_end_1 = $("#thu_end_1").val();
+						var thu_start_2 = $("#thu_start_2").val();
+						var thu_end_2 = $("#thu_end_2").val();
+						var thu_start_3 = $("#thu_start_3").val();
+
+						var thu_end_3 = $("#thu_end_3").val();
+						var fri_start_1 = $("#fri_start_1").val();
+						var fri_end_1 = $("#fri_end_1").val();
+						var fri_start_2 = $("#fri_start_2").val();
+						var fri_end_2 = $("#fri_end_2").val();
+						var fri_start_3 = $("#fri_start_3").val();
+
+						var fri_end_3 = $("#fri_end_3").val();
+						var sat_start_1 = $("#sat_start_1").val();
+						var sat_end_1 = $("#sat_end_1").val();
+						var sat_start_2 = $("#sat_start_2").val();
+						var sat_end_2 = $("#sat_end_2").val();
+						var sat_start_3 = $("#sat_start_3").val();
+						var sat_end_3 = $("#sat_end_3").val();
+
+						var sun_start_1 = $("#sun_start_1").val();
+						var sun_end_1 = $("#sun_end_1").val();
+						var sun_start_2 = $("#sun_start_2").val();
+						var sun_end_2 = $("#sun_end_2").val();
+						var sun_start_3 = $("#sun_start_3").val();
+						var sun_end_3 = $("#sun_end_3").val();
+
+						var hol1_start_1 = $("#hol1_start_1").val();
+						var hol1_end_1 = $("#hol1_end_1").val();
+						var hol1_start_2 = $("#hol1_start_2").val();
+						var hol1_end_2 = $("#hol1_end_2").val();
+						var hol1_start_3 = $("#hol1_start_3").val();
+						var hol1_end_3 = $("#hol1_end_3").val();
+
+						var hol2_start_1 = $("#hol2_start_1").val();
+						var hol2_end_1 = $("#hol2_end_1").val();
+						var hol2_start_2 = $("#hol2_start_2").val();
+						var hol2_end_2 = $("#hol2_end_2").val();
+						var hol2_start_3 = $("#hol2_start_3").val();
+						var hol2_end_3 = $("#hol2_end_3").val();
+
+						var hol3_start_1 = $("#hol3_start_1").val();
+						var hol3_end_1 = $("#hol3_end_1").val();
+						var hol3_start_2 = $("#hol3_start_2").val();
+						var hol3_end_2 = $("#hol3_end_2").val();
+						var hol3_start_3 = $("#hol3_start_3").val();
+						var hol3_end_3 = $("#hol3_end_3").val();
+
+						if (description == null || description == "") {
+							alert("description can't be blank");
+							return false;
+						}
+
+						if (mon_start_1 == null && mon_start_1 == "") {
+							alert('fill the fields');
+						} else {
+							$.post("/timeZone", {
+								"timeZone" : time,
+								"desc" : description,
+								"monstart1" : mon_start_1,
+								"monend1" : mon_end_1,
+								"monstart2" : mon_start_2,
+								"monend2" : mon_end_2,
+								"monstart3" : mon_start_3,
+								"monend3" : mon_end_3,
+
+								"tuestart1" : tue_start_1,
+								"tueend1" : tue_end_1,
+								"tuestart2" : tue_start_2,
+								"tueend2" : tue_end_2,
+								"tuestart3" : tue_start_3,
+								"tueend3" : tue_end_3,
+
+								"wedstart1" : wed_start_1,
+								"wedend1" : wed_end_1,
+								"wedstart2" : wed_start_2,
+								"wedend2" : wed_end_2,
+								"wedstart3" : wed_start_3,
+								"wedend3" : wed_end_3,
+
+								"thustart1" : thu_start_1,
+								"thuend1" : thu_end_1,
+								"thustart2" : thu_start_2,
+								"thuend2" : thu_end_2,
+								"thustart3" : thu_start_3,
+								"thuend3" : thu_end_3,
+
+								"fristart1" : fri_start_1,
+								"friend1" : fri_end_1,
+								"fristart2" : fri_start_2,
+								"friend2" : fri_end_2,
+								"fristart3" : fri_start_3,
+								"friend3" : fri_end_3,
+
+								"satstart1" : sat_start_1,
+								"satend1" : sat_end_1,
+								"satstart2" : sat_start_2,
+								"satend2" : sat_end_2,
+								"satstart3" : sat_start_3,
+								"satend3" : sat_end_3,
+
+								"sunstart1" : sun_start_1,
+								"sunend1" : sun_end_1,
+								"sunstart2" : sun_start_2,
+								"sunend2" : sun_end_2,
+								"sunstart3" : sun_start_3,
+								"sunend3" : sun_end_3,
+
+								"hol1start1" : hol1_start_1,
+								"hol1end1" : hol1_end_1,
+								"hol1start2" : hol1_start_2,
+								"hol1end2" : hol1_end_2,
+								"hol1start3" : hol1_start_3,
+								"hol1end3" : hol1_end_3,
+
+								"hol2start1" : hol2_start_1,
+								"hol2end1" : hol2_end_1,
+								"hol2start2" : hol2_start_2,
+								"hol2end2" : hol2_end_2,
+
+								"hol2start3" : hol2_start_3,
+								"hol2end3" : hol2_end_3,
+
+								"hol3start1" : hol3_start_1,
+								"hol3end1" : hol3_end_1,
+								"hol3start2" : hol3_start_2,
+								"hol3end2" : hol3_end_2,
+								"hol3start3" : hol3_start_3,
+								"hol3end3" : hol3_end_3
+							}, "json");
+
+							location.reload();
+						}
+
+					}
+				</script>
+</body>
+</html>
